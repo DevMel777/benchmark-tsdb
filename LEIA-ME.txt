@@ -1,0 +1,24 @@
+BENCHMARK DE TSDBs (TimescaleDB, InfluxDB, QuestDB) x TAMANHO DA MÁQUINA
+=========================================================================
+
+Arquivos:
+  instalar.sh          prepara o PC (pacotes, Go, TSBS, dados, imagens)
+  iniciar.sh           inicia o teste em segundo plano (continua se fechar o terminal)
+  status.sh            mostra o andamento
+  bench.sh             o teste em si (chamado pelo iniciar.sh)
+  relatorio_final.py   gera o PDF final (chamado pelo bench.sh ao terminar)
+
+Passo a passo:
+  1. cd ~ && unzip -o ~/Downloads/benchmark-tsdb.zip && cd ~/bench
+  2. ./instalar.sh            (20-30 min na primeira vez)
+  3. Feche os outros programas (ou reinicie o PC e abra só o terminal)
+  4. ./iniciar.sh
+  5. ./status.sh              (quando quiser ver o andamento)
+  6. Resultado: ~/bench/resultados/relatorio_final.pdf
+
+Configurações testadas (núcleos : GB de RAM do banco): 2:4  4:6  6:8  8:10
+Cada banco x 8 e 32 conexões x 2 repetições = 48 rodadas (~4 a 6 horas).
+Para mudar, edite a linha PERFIS= no começo do bench.sh.
+
+Portas usadas (para não conflitar com outros serviços do PC):
+  TimescaleDB 15432 | InfluxDB 18086 | QuestDB 19000/19009
