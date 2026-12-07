@@ -1,0 +1,3 @@
+46673832
+espera_s=7
+OOMKilled=false

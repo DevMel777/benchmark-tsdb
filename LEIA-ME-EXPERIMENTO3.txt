@@ -1,0 +1,24 @@
+EXPERIMENTO 3 — ESCALABILIDADE POR NÚCLEO FÍSICO, GERADOR FIXO
+===============================================================
+Incorpora as correções dos experimentos 1 e 2 e as sugestões de revisão:
+ - banco com 1, 2, 3 e 4 núcleos físicos (2, 4, 6, 8 threads) e 4, 6, 8, 10 GB
+ - gerador de carga FIXO em 2 núcleos físicos (4 threads), sempre nos mesmos núcleos
+ - banco e gerador nunca dividem núcleo físico
+ - teto do gerador medido sem banco (--do-load=false)
+ - 5 repetições + intervalo de confiança de 95% (diferenças dentro do ruído = "igual")
+ - 3 dias simulados (rodadas 3x mais longas)
+ - média em regime (sem os 5 s iniciais)
+ - só 8 conexões (32 nunca foi melhor)
+ - QuestDB: espera todas as linhas ficarem visíveis antes de contar (e mede essa espera)
+ - InfluxDB: perda calculada contra o valor esperado (duplicados + contagem por campo)
+ - diagnóstico do disco: TimescaleDB também com synchronous_commit=off (3 repetições)
+ - texto de limitações correto (máquina física, não nuvem)
+
+Uso:
+  cd ~/bench && ./iniciar3.sh
+  ./status3.sh
+  xdg-open ~/bench/resultados3/relatorio_experimento3.pdf
+
+Tempo: ~40 min de preparação (dados de 3 dias) + 72 rodadas (~6 a 7 h no total).
+Para encurtar: troque REPS=${REPS:-5} por REPS=${REPS:-3} no bench3.sh (~4 h).
+Para estressar a RAM: DISPOSITIVOS=${DISPOSITIVOS:-10000} (10x mais dados e tempo).
