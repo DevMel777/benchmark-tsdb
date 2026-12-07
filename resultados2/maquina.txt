@@ -1,0 +1,10 @@
+titulo=Experimento 2: banco × gerador de carga
+nucleos=12
+fisicos=6
+ram_gb=15
+cpu=AMD Ryzen 5 5600G with Radeon Graphics
+ambiente=Linux Mint 20.3 + Docker 24.0.5
+cenarios=2:4:2 2:4:4 2:4:6 2:4:8
+workers=8 32
+reps=2
+batch=5000

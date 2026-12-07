@@ -1,0 +1,24 @@
+EXPERIMENTO 2 — BANCO × GERADOR DE CARGA
+=========================================
+Objetivo: descobrir se a velocidade é limitada pelo BANCO ou pelo GERADOR DE CARGA
+(o programa do TSBS que lê os dados e os envia ao banco).
+
+Arquivos novos (não mexem no experimento 1):
+  bench2.sh             o teste
+  monitor_gerador.py    mede o CPU do gerador a cada segundo
+  relatorio2.py         gera resultados2/relatorio_experimento2.pdf
+  iniciar2.sh           inicia em segundo plano
+  status2.sh            mostra o andamento
+
+Uso:
+  cd ~/bench && ./iniciar2.sh
+  ./status2.sh
+  xdg-open ~/bench/resultados2/relatorio_experimento2.pdf
+
+Cenários (edite a linha CENARIOS= no começo do bench2.sh):
+  formato  núcleos_do_banco:GB_de_RAM_do_banco:núcleos_do_gerador
+  padrão   "2:4:2 2:4:4 2:4:6 2:4:8"   banco fixo, gerador variando
+  exemplos "2:4:4 4:6:4 6:8:4"         gerador fixo, banco variando
+           "2:4:2 4:6:4 6:8:6"         os dois crescendo juntos
+  Regra: núcleos do banco + núcleos do gerador <= 12. Use números pares.
+  Para começar do zero com outros cenários: mv resultados2 resultados2_antigo
