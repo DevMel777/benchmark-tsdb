@@ -1,0 +1,4 @@
+linhas=46673832
+visiveis_influx=46621461
+duplicados=88
+esperado_influx=46621373

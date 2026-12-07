@@ -1,0 +1,12 @@
+# dados gerados (muito pesados; o README explica como gerar)
+dados/*.gz
+
+# logs de execução e dos bancos
+execucao*.log
+resultados*/brutos/*_banco.log
+
+# temporários
+tsbs/
+data/
+__pycache__/
+.env
